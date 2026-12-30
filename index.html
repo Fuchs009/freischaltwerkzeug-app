@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self';manifest-src 'self';worker-src 'self';connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101d22">
+<title>Freischalten</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="stil.css"></head><body><main>
+<div class="kopf"><img src="icon-192.png" alt="" width="64" height="64"><h1>Freischaltwerkzeug</h1></div>
+<button id="install" class="secondary" hidden>Auf dem Handy installieren</button>
+<section id="setup" hidden><form id="setupForm"><p>Einmal einrichten: Wähle die private Startdatei der Boule Arena aus. Die Datei wird nirgendwohin gesendet. Weitere Apps kannst du danach hinzufügen.</p>
+<label for="file">1. Private Datei</label><input id="file" type="file" accept=".txt,.html,.json,text/plain,text/html" required>
+<label for="pw1">2. Neues Passwort (mindestens 8 Zeichen)</label><input id="pw1" type="password" autocomplete="new-password" minlength="8" required>
+<label for="pw2">3. Passwort wiederholen</label><input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+<button id="setupGo">Einrichten</button><p id="setupStatus" class="status error" role="status"></p></form></section>
+<section id="lock" hidden><form id="lockForm"><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required><button id="lockGo">Öffnen</button><p id="lockStatus" class="status error" role="status"></p></form>
+<button id="forgot" class="leise">Passwort vergessen?</button><div id="reset" hidden><p>Du kannst neu einrichten. Dafür brauchst du deine private Datei. Der Schlüssel auf diesem Gerät wird dabei gelöscht.</p><button id="resetGo" class="secondary">Löschen und neu einrichten</button></div></section>
+<div id="tool" hidden><section><label for="request">Anforderungscode des Spielers</label><textarea id="request" placeholder="Zum Beispiel BA1-…" spellcheck="false" autocomplete="off" autocapitalize="characters"></textarea>
+<div class="zeile"><button id="paste" class="secondary">Einfügen</button><button id="inspect">Prüfen</button></div><p id="status" class="status" role="status"></p>
+<div id="details" hidden><div class="meta"><div>App<strong id="app"></strong></div><div>Spielername<strong id="name"></strong></div><div>Angefordert am (Gerätezeit)<strong id="date"></strong></div><div>Individuelle Kennung<strong id="nonce"></strong></div></div><button id="generate">Freischaltcode erstellen</button></div>
+<div id="result" hidden><label>Freischaltcode</label><output id="code"></output><div class="zeile"><button id="copy" class="secondary">Kopieren</button><button id="share">Teilen</button></div><p id="copyStatus" class="status" role="status"></p><p>Schicke nur diesen Code an den Spieler.</p></div></section>
+<button id="lockAgain" class="secondary">Sperren</button><section><details id="verwalten"><summary>Meine Apps</summary><ul id="apps"></ul><label for="addFile">Weitere App hinzufügen: private App-Datei wählen</label><input id="addFile" type="file" accept=".txt,.json,text/plain,application/json"><p id="addStatus" class="status" role="status"></p></details></section></div>
+</main><script src="kern.js"></script><script src="apps.js"></script><script src="app.js"></script></body></html>
