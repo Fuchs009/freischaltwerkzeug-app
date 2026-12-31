@@ -1,6 +1,6 @@
 # Freischaltwerkzeug
 
-Installierbare Web-App (PWA) unter https://freischalten.fuchs-boule.de/
+Installierbare Web-App (PWA) unter https://freischaltung.fuchs-boule.de/
 
 **Enthält keinen geheimen Schlüssel.** Der Eigentümer wählt seine private Datei einmal auf dem eigenen Gerät aus;
 sie wird dort mit seinem Passwort verschlüsselt gespeichert und nie gesendet.
