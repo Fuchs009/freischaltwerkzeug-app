@@ -6,8 +6,8 @@
 <button id="install" class="secondary" hidden>Auf dem Handy installieren</button>
 <section id="setup" hidden><form id="setupForm"><p>Einmal einrichten: Wähle die private Startdatei der Boule Arena aus. Die Datei wird nirgendwohin gesendet. Weitere Apps kannst du danach hinzufügen.</p>
 <label for="file">1. Private Datei</label><input id="file" type="file" accept=".txt,.html,.json,text/plain,text/html" required>
-<label for="pw1">2. Neues Passwort (mindestens 8 Zeichen)</label><input id="pw1" type="password" autocomplete="new-password" minlength="8" required>
-<label for="pw2">3. Passwort wiederholen</label><input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+<label for="pw1">2. Neues Passwort (mindestens 4 Zeichen)</label><input id="pw1" type="password" autocomplete="new-password" minlength="4" required>
+<label for="pw2">3. Passwort wiederholen</label><input id="pw2" type="password" autocomplete="new-password" minlength="4" required>
 <button id="setupGo">Einrichten</button><p id="setupStatus" class="status error" role="status"></p></form></section>
 <section id="lock" hidden><form id="lockForm"><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required><button id="lockGo">Öffnen</button><p id="lockStatus" class="status error" role="status"></p></form>
 <button id="forgot" class="leise">Passwort vergessen?</button><div id="reset" hidden><p>Du kannst neu einrichten. Dafür brauchst du deine private Datei. Der Schlüssel auf diesem Gerät wird dabei gelöscht.</p><button id="resetGo" class="secondary">Löschen und neu einrichten</button></div></section>
@@ -15,5 +15,9 @@
 <div class="zeile"><button id="paste" class="secondary">Einfügen</button><button id="inspect">Prüfen</button></div><p id="status" class="status" role="status"></p>
 <div id="details" hidden><div class="meta"><div>App<strong id="app"></strong></div><div>Spielername<strong id="name"></strong></div><div>Angefordert am (Gerätezeit)<strong id="date"></strong></div><div>Individuelle Kennung<strong id="nonce"></strong></div></div><button id="generate">Freischaltcode erstellen</button></div>
 <div id="result" hidden><label>Freischaltcode</label><output id="code"></output><div class="zeile"><button id="copy" class="secondary">Kopieren</button><button id="share">Teilen</button></div><p id="copyStatus" class="status" role="status"></p><p>Schicke nur diesen Code an den Spieler.</p></div></section>
-<button id="lockAgain" class="secondary">Sperren</button><section><details id="verwalten"><summary>Meine Apps</summary><ul id="apps"></ul><label for="addFile">Weitere App hinzufügen: private App-Datei wählen</label><input id="addFile" type="file" accept=".txt,.json,text/plain,application/json"><p id="addStatus" class="status" role="status"></p></details></section></div>
+<button id="lockAgain" class="secondary">Sperren</button><section><details id="verwalten"><summary>Meine Apps</summary><ul id="apps"></ul><label for="addFile">Weitere App hinzufügen: private App-Datei wählen</label><input id="addFile" type="file" accept=".txt,.json,text/plain,application/json"><p id="addStatus" class="status" role="status"></p></details></section>
+<section><details id="pwAendern"><summary>Passwort ändern</summary><form id="pwForm"><label for="pwAlt">Bisheriges Passwort</label><input id="pwAlt" type="password" autocomplete="current-password" required>
+<label for="pwNeu1">Neues Passwort (mindestens 4 Zeichen)</label><input id="pwNeu1" type="password" autocomplete="new-password" minlength="4" required>
+<label for="pwNeu2">Neues Passwort wiederholen</label><input id="pwNeu2" type="password" autocomplete="new-password" minlength="4" required>
+<button id="pwGo">Passwort ändern</button></form><p id="pwStatus" class="status" role="status"></p></details></section></div>
 </main><script src="kern.js"></script><script src="apps.js"></script><script src="app.js"></script></body></html>

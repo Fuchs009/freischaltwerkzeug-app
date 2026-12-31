@@ -21,7 +21,7 @@ async function aufschliessen(pw){
 function leeren(){checked=null;el('details').hidden=el('result').hidden=true;el('code').textContent=el('status').textContent=el('copyStatus').textContent=''}
 function liste(){el('apps').replaceChildren(...apps.map(a=>{const li=document.createElement('li');li.textContent=`${a.app} (${a.kuerzel})`;return li}))}
 function oeffnen(a,t){apps=a;tresor=t;liste();zeige('tool')}
-function sperren(){apps=tresor=null;leeren();el('apps').replaceChildren();el('addStatus').textContent='';el('addFile').value='';el('verwalten').open=false;el('request').value='';el('reset').hidden=true;el('lockStatus').textContent='';zeige(localStorage.getItem(SPEICHER)?'lock':'setup')}
+function sperren(){apps=tresor=null;leeren();el('apps').replaceChildren();el('addStatus').textContent='';el('addFile').value='';el('verwalten').open=el('pwAendern').open=false;el('pwForm').reset();el('pwStatus').textContent='';el('request').value='';el('reset').hidden=true;el('lockStatus').textContent='';zeige(localStorage.getItem(SPEICHER)?'lock':'setup')}
 
 el('setupForm').onsubmit=async e=>{e.preventDefault();const s=el('setupStatus');s.textContent='';
  if(el('pw1').value!==el('pw2').value){s.textContent='Die Passwörter sind nicht gleich.';return}
@@ -37,6 +37,13 @@ el('lockAgain').onclick=sperren;
 el('addFile').onchange=async()=>{const f=el('addFile').files[0],s=el('addStatus');if(!f||!apps)return;s.textContent='';
  try{const a=AppCode.datei(await f.text()),t=tresor;if(!apps)return;const neu=AppCode.hinzufuegen(apps,a);await speichern(neu,t);if(tresor!==t)return;apps=neu;leeren();liste();s.textContent=`„${a.app}“ ist eingerichtet.`}
  catch(x){s.textContent=x.message||'Hinzufügen fehlgeschlagen.'}finally{el('addFile').value=''}};
+/* Neues Passwort: erst das bisherige prüfen, dann alle Schlüssel neu verschlüsseln. Vorher bleibt der alte Stand gültig. */
+el('pwForm').onsubmit=async e=>{e.preventDefault();const s=el('pwStatus');s.textContent='';
+ if(el('pwNeu1').value!==el('pwNeu2').value){s.textContent='Die neuen Passwörter sind nicht gleich.';return}
+ el('pwGo').disabled=true;const alt=el('pwAlt').value,neu=el('pwNeu1').value;
+ try{let a;try{[a]=await aufschliessen(alt)}catch{throw Error('Das bisherige Passwort ist falsch.')}
+  const t=await neuerTresor(neu);await speichern(a,t);if(apps){apps=a;tresor=t;el('pwForm').reset();s.textContent='Neues Passwort gespeichert.'}}
+ catch(x){s.textContent=x.message||'Ändern fehlgeschlagen.'}finally{el('pwGo').disabled=false}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)verborgenSeit=Date.now();else if(apps&&Date.now()-verborgenSeit>SPERRE_MS)sperren()});
 
 el('request').oninput=leeren;
