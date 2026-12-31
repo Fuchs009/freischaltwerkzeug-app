@@ -59,5 +59,19 @@ let angebot=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();angebot=e;el('install').hidden=false});
 addEventListener('appinstalled',()=>{el('install').hidden=true});
 el('install').onclick=()=>{angebot?.prompt();angebot=null;el('install').hidden=true};
-navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+/* Fußzeile, Update-Fenster und „Weiterleiten“ (fuchsfenster.js). Verschickt wird nur der Link, nie Schlüssel oder Codes. */
+const VERSION='3'; // muss zu VERSION in sw.js passen
+for(const n of ['impressum','datenschutz']){const f=el(n+'Fenster');el(n).onclick=()=>{f.showModal();f.scrollTop=0};f.querySelector('button').onclick=()=>f.close()}
+el('version').textContent=VERSION;el('neues').onclick=FuchsFenster.neuigkeiten;el('weiterleiten').onclick=FuchsFenster.teilen;
+let sw=null,neustart=false;
+FuchsFenster.start({version:VERSION,prefix:'freischalten-',url:'https://freischaltung.fuchs-boule.de/',betreff:'Freischaltwerkzeug',
+ text:'Hier ist der Link zum Freischaltwerkzeug. Zum Einrichten brauchst du deine eigene private Datei:',
+ sicher:'Deine Schlüssel und dein Passwort bleiben erhalten.',hinweis:'Verschickt wird nur der Link zur App. Schlüssel, Passwort und Codes bleiben auf deinem Gerät.',
+ wartet:()=>!!sw?.waiting,installieren(){neustart=true;sw.waiting.postMessage({type:'SKIP_WAITING'})},
+ frei:()=>![...document.querySelectorAll('input,textarea')].some(x=>x.value)}); // nie mitten in einer Eingabe
+navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(neustart)location.reload()});
+navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).then(r=>{sw=r;FuchsFenster.angebot();
+ r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)FuchsFenster.angebot()})});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
 sperren();
