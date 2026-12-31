@@ -34,7 +34,7 @@ const server = http.createServer((q, r) => {
     const frage = await p.locator('#updateDialog [data-update]').isVisible(); // Rechne wie ein Fuchs bis 1.2.1: lädt sich danach selbst neu
     if (frage) await Promise.all([p.waitForNavigation(), p.click('#updateDialog [data-update]')]);
     if (!frage && await p.locator('dialog.ff .haupt').isVisible()) { // ab 1.3.0 beziehungsweise Fassung 3
-      await p.click('dialog.ff .haupt'); await p.waitForFunction(v => FuchsFenster && document.body.innerText.includes(v), version);
+      await p.click('dialog.ff .haupt'); await p.waitForFunction(v => document.getElementById(document.getElementById('appVersion') ? 'appVersion' : 'version')?.textContent === v, version);
     } else { if (!frage) await p.goto(url); await fenster(/Update fertig[\s\S]*bisher[\s\S]*neu/); await p.click('.ff summary'); await bild('fertig'); await p.click('.ff .haupt'); }
     await p.reload(); await p.waitForTimeout(2500);
     assert.equal(await p.locator('dialog.ff').count(), 0, 'erscheint nur einmal');

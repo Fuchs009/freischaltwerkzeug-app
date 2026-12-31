@@ -61,7 +61,7 @@ addEventListener('appinstalled',()=>{el('install').hidden=true});
 el('install').onclick=()=>{angebot?.prompt();angebot=null;el('install').hidden=true};
 
 /* Fußzeile, Update-Fenster und „Weiterleiten“ (fuchsfenster.js). Verschickt wird nur der Link, nie Schlüssel oder Codes. */
-const VERSION='3'; // muss zu VERSION in sw.js passen
+const VERSION='4'; // muss zu VERSION in sw.js passen
 for(const n of ['impressum','datenschutz']){const f=el(n+'Fenster');el(n).onclick=()=>{f.showModal();f.scrollTop=0};f.querySelector('button').onclick=()=>f.close()}
 el('version').textContent=VERSION;el('neues').onclick=FuchsFenster.neuigkeiten;el('weiterleiten').onclick=FuchsFenster.teilen;
 let sw=null,neustart=false;

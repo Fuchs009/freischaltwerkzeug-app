@@ -1,6 +1,6 @@
 'use strict';
 /* Bei jeder Änderung an der App VERSION hier und in app.js erhöhen und oben in neuigkeiten.js eintragen. */
-const VERSION='3',PREFIX='freischalten-',CACHE=PREFIX+VERSION,ROOT=new URL('./',self.registration.scope).href;
+const VERSION='4',PREFIX='freischalten-',CACHE=PREFIX+VERSION,ROOT=new URL('./',self.registration.scope).href;
 const DATEIEN=['./','index.html','stil.css','fuchsfenster.css','fuchsfenster.js','neuigkeiten.js','fuchs.webp','kern.js','apps.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
